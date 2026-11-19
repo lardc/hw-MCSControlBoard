@@ -148,9 +148,10 @@
 #define REG_DISABLE_REASON					98	// Fault reason in the case DeviceState -> DISABLED
 #define REG_WARNING							99	// Warning if present
 #define REG_PROBLEM							100	// Problem if present
-#define REG_OP_RESULT						101	// Регистр результата операции
 //
-#define REG_TEMP_CH1						102	// Sampled temperature on channel 1
+#define REG_TEMP_CH1						101	// Sampled temperature on channel 1
+#define REG_OP_RESULT						102	// Регистр результата операции
+//
 #define REG_TRM_DATA						103	// Data read from TRM
 #define REG_TRM_ERROR						104	// TRM error value
 #define REG_PRESSURE						105	// Давление в пневмомагистрали в бар x1000
@@ -193,11 +194,11 @@
 
 //  Fault codes
 #define DF_NONE								0	// No fault
-#define DF_TRM								1	// TRM communication fault
-#define DF_PRESSURE							2	// Давление ниже нормы
-#define DF_HOMING_TIMEOUT					3	// Таймаут хоуминга
-#define DF_SELFTEST							4	// Ошибка самодиагностики оптронов
-#define DF_SPI_TIMEOUT						5	// Таймаут ожидания SPI-входа
+#define DF_HOMING_TIMEOUT					1	// Таймаут хоуминга
+#define DF_SELFTEST							2	// Ошибка самодиагностики оптронов
+#define DF_SPI_TIMEOUT						3	// Таймаут ожидания SPI-входа
+#define DF_TRM								4	// TRM communication fault
+#define DF_PRESSURE							5	// Давление ниже нормы
 
 // Problem
 #define PROBLEM_NONE						0	// No problem
