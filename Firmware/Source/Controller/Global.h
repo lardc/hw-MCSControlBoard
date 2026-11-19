@@ -25,8 +25,7 @@
 // АЦП
 #define ADC_REF_VOLTAGE					3300.0f	// мВ
 #define ADC_RESOLUTION					4095
-// PA0, АЦП1 канал 1: делитель 47k/(47k+10k); восстановление напряжения на датчике
-#define ADC_PRESSURE_INPUT_GAIN					1.213f	// 1 / (47k / (47k + 10k))
+#define ADC_PRESSURE_INPUT_GAIN			1.213f	// 1 / (47k / (47k + 10k))
 
 // Таймауты циклов
 #define SC_FILTER_T						100		// 
@@ -34,7 +33,5 @@
 #define TRM_READ_PAUSE					1000	//
 #define SPI_WAIT_TIMEOUT				2000	//
 #define ADAPTER_HOLD_PRESSURE_TIMEOUT	2000	//
-
-#define SM_MOVING_RER_ROUND				5000ul	// um/round
 
 #endif // __GLOBAL_H
