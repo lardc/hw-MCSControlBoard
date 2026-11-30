@@ -88,7 +88,7 @@ static Int8U LL_SPI_HardwareReadIn()
 void LL_SPI_SyncInputs()
 {
 	LL_SPI_InRaw = LL_SPI_HardwareReadIn();
-	LL_SPI_FlushOut();
+	//LL_SPI_FlushOut();
 }
 //-----------------------------
 
