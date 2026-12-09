@@ -16,6 +16,7 @@
 #include "Timer3_Ch4PWM.h"
 #include "Logic.h"
 #include "StepperMotor.h"
+#include "SysConfig.h"
 
 // Variables
 static Int8U DS2431DeviceIndex = 0;
@@ -39,7 +40,8 @@ bool DEBUG_HandleDiagnosticAction(uint16_t ActionID, uint16_t *UserError)
 			}
 			break;
 		case ACT_DBG_MEAS_INPUT:
-			DataTable[REG_DBG] = LL_SPI_ReadInRaw();
+			LL_SPI_SyncInputs();
+			DataTable[REG_DBG] = LL_SPI_InRaw;
 			break;
 		case ACT_DBG_STPM:
 			T3Ch4PWM_Stop();
@@ -121,6 +123,31 @@ bool DEBUG_HandleDiagnosticAction(uint16_t ActionID, uint16_t *UserError)
 				DataTable[REG_TRM_ERROR] = error;
 			}
 			break;
+		case ACT_DBG_OFF_OUTPUT:
+			{
+				Int16U Exit = DataTable[REG_DBG];
+				if(DataTable[REG_DBG] > 7)
+					break;
+				LL_SPI_SetOutBit(Exit, false);
+				LL_SPI_FlushOut();
+			}
+			break;
+		case ACT_DBG_ADPT_HOLD:
+			{
+				LL_SPI_SetOutBit(SPI_OUT_ADAPTER, true);
+				LL_SPI_FlushOut();
+				LL_SPI_SetOutBit(SPI_OUT_BUS, true);
+				LL_SPI_FlushOut();
+			}
+			break;
+		case ACT_DBG_ADPT_ACT_RELEASE:
+			{
+				LL_SPI_SetOutBit(SPI_OUT_BUS, false);
+				LL_SPI_FlushOut();
+				LL_SPI_SetOutBit(SPI_OUT_ADAPTER, false);
+				LL_SPI_FlushOut();
+			}
+			break;
 
 		case ACT_DBG_READ_EXT_TEMP:
 		case ACT_DBG_READ_TRM_TEMP:
@@ -158,9 +185,13 @@ bool DEBUG_HandleDiagnosticAction(uint16_t ActionID, uint16_t *UserError)
 				if(DataTable[REG_USE_HEATING])
 				{
 					TRMError error;
+					Int8U Addr = (Int8U)DataTable[REG_DBG_TRM_ADDRESS];
+					if(Addr == 0)
+						Addr = TRM_CH1_ADDR;
 
-					TRM10_Start((Int8U)DataTable[REG_DBG_TRM_ADDRESS], &error);
+					TRM10_Start(Addr, &error);
 					DataTable[REG_TRM_ERROR] = error;
+					HeatingActive = TRUE;
 				}
 				else
 					*UserError = ERR_OPERATION_BLOCKED;
@@ -172,9 +203,13 @@ bool DEBUG_HandleDiagnosticAction(uint16_t ActionID, uint16_t *UserError)
 				if(DataTable[REG_USE_HEATING])
 				{
 					TRMError error;
+					Int8U Addr = (Int8U)DataTable[REG_DBG_TRM_ADDRESS];
+					if(Addr == 0)
+						Addr = TRM_CH1_ADDR;
 
-					TRM10_Stop((Int8U)DataTable[REG_DBG_TRM_ADDRESS], &error);
+					TRM10_Stop(Addr, &error);
 					DataTable[REG_TRM_ERROR] = error;
+					HeatingActive = FALSE;
 				}
 				else
 					*UserError = ERR_OPERATION_BLOCKED;
