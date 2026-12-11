@@ -89,7 +89,7 @@ bool DEBUG_HandleDiagnosticAction(uint16_t ActionID, uint16_t *UserError)
 			DataTable[REG_DBG] = LL_IsSafetyS5Ok();
 			break;
 		case ACT_DBG_SELFTEST:
-			if(CONTROL_State == DS_Ready)
+			if(CONTROL_State == DS_Ready || CONTROL_State == DS_None)
 				CONTROL_SetDeviceState(DS_SelfTest, DSS_None);
 			else
 				*UserError = ERR_DEVICE_NOT_READY;

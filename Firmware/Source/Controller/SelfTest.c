@@ -6,7 +6,7 @@
 #include "Controller.h"
 
 // Defines
-#define SELFTEST_STIMULUS_PAUSE_MS	25
+#define SELFTEST_STIMULUS_PAUSE_MS	300
 
 // Types
 typedef enum __SelfTestState

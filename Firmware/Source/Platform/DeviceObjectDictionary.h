@@ -124,7 +124,7 @@
 #define REG_TEST_CURRENT					65	// Заданный Master предел тока для сверки
 #define REG_TEST_VOLTAGE					66	// Заданный Master предел напряжения для сверки
 // 67-70
-#define REG_DEV_CASE						71	// Код корпуса прибора (задание Master для сверки)
+#define REG_DEV_CASE						71	// Код корпуса адаптера (задание Master для сверки)
 #define REG_TEMP_SETPOINT					72	// Уставка температуры (°C)
 // 78-81
 #define REG_USE_ST							82	// Включение самодиагностики
