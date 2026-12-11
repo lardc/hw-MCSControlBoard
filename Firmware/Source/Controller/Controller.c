@@ -242,12 +242,14 @@ static Boolean CONTROL_DispatchAction(Int16U ActionID, pInt16U UserError)
 		case ACT_START_CLAMPING:
 			if(CONTROL_State == DS_Ready)
 			{
+				/*
+				// Проверка нужна только в 501, в 303 нет датчика стола S2
 				if(!LL_IsTableSensorOk())
 				{
 					*UserError = ERR_DEVICE_NOT_READY;
 					break;
 				}
-
+				*/
 				if(DataTable[REG_POS_SPEED_MIN] > DataTable[REG_POS_SPEED_MAX])
 				{
 					CONTROL_FinishedWithProblem(PROBLEM_INVALID_SPEED);
