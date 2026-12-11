@@ -45,7 +45,7 @@ const TableItemConstraint Constraint[DATA_TABLE_WP_START] = {
 	{NO, YES, YES},																	// 33
 	{NO, YES, YES},																	// 34
 	{0, INT16U_MAX, FAN_OFF_DELAY_DEF},												// 35
-	{0, 0, 0},																		// 36
+	{NO, YES, NO},																	// 36
 	{0, 0, 0},																		// 37
 	{0, 0, 0},																		// 38
 	{0, 0, 0},																		// 39

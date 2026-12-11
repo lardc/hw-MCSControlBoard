@@ -116,7 +116,8 @@
 #define REG_ST_CHECK_OSH1					33	// Включение проверки ОШ1 при самодиагностике
 #define REG_ST_CHECK_OSH2					34	// Включение проверки ОШ2 при самодиагностике
 #define REG_FAN_OFF_DELAY					35	// Время работы вентиляторов после выключения нагрева, мс
-// 36-63
+#define REG_TABLE_SENSOR					36	// Включение датчика стола
+// 37-63
 
 // Несохраняемые регистры чтения-записи
 #define REG_CUSTOM_POS						64	// Mannually configured position (in mm)
